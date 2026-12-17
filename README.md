@@ -39,5 +39,5 @@ This project was created as coursework for **CSE-427 / EC-334 Game Design and De
 ## Credits
 
 - **Engine**: Unity 2D (URP), C#
-- **Design & code**: *your name*
+- **Design & code**: Arooj Abbas & Areej Fatima
 - **Course**: EC-334 / CSE-427 Game Design & Development
