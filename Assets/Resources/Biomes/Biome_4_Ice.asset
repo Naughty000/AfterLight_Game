@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9d2328c91ca554498d20c2d4bc9f05d, type: 3}
+  m_Name: Biome_4_Ice
+  m_EditorClassIdentifier: Assembly-CSharp::BiomeDefinition
+  biomeName: Ice
+  levelIndex: 4
+  shape: 3
+  dayTop: {r: 0.55, g: 0.75, b: 0.95, a: 1}
+  dayBottom: {r: 0.9, g: 0.97, b: 1, a: 1}
+  sunsetTop: {r: 0.45, g: 0.2, b: 0.5, a: 1}
+  sunsetBottom: {r: 1, g: 0.55, b: 0.28, a: 1}
+  nightTop: {r: 0.02, g: 0.06, b: 0.12, a: 1}
+  nightBottom: {r: 0.08, g: 0.14, b: 0.24, a: 1}
+  farDay: {r: 0.6, g: 0.75, b: 0.9, a: 1}
+  farNight: {r: 0.1, g: 0.12, b: 0.22, a: 1}
+  midDay: {r: 0.38, g: 0.58, b: 0.8, a: 1}
+  midNight: {r: 0.06, g: 0.07, b: 0.16, a: 1}
+  nearDay: {r: 0.2, g: 0.4, b: 0.65, a: 1}
+  nearNight: {r: 0.03, g: 0.03, b: 0.08, a: 1}
+  foreDay: {r: 0.05, g: 0.15, b: 0.3, a: 1}
+  foreNight: {r: 0.01, g: 0.01, b: 0.03, a: 1}
+  windowWarm: {r: 1, g: 0.85, b: 0.45, a: 1}
+  windowCool: {r: 0.7, g: 0.85, b: 1, a: 1}
+  neonLine: {r: 0.6, g: 0.95, b: 1, a: 1}
+  horizonGlow: {r: 1, g: 0.55, b: 0.25, a: 1}
+  groundColor: {r: 0.15, g: 0.22, b: 0.35, a: 1}
+  ambientParticle: {r: 0.85, g: 0.95, b: 1, a: 0.8}
+  allowedObstacles: 00000000010000000200000003000000
+  levelSubtitle: "Neon City \u2014 the last lights are on."
