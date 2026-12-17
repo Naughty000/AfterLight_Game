@@ -1,1 +1,39 @@
 
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Unity / VS generated files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+*.unitypackage
+*.csproj
+*.sln
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+
+# IDE / editor folders
+.vs/
+.vscode/
+.idea/
+.vsconfig
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Crash reports
+sysinfo.txt
+crashlytics-build.properties
