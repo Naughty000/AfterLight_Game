@@ -7,6 +7,12 @@ Afterlight is a 2D side-scrolling runner made in Unity. You play a runner carryi
 
 https://github.com/user-attachments/assets/75efc37d-8cd5-483d-adfe-0b04a23aa99b
 
+## Play it
+
+Download the Windows build from the Releases page. Unzip it and run Afterlight.exe. You don't need Unity installed.
+
+Windows may warn that the app is unrecognized. Choose More info, then Run anyway.
+
 ## What's in the game
 
 - **Five biomes.** City, Jungle, Desert, Ice and Volcano. Each has its own sky gradient, scenery, ambient particles and obstacle set, plus things that move in the background: cars, swaying vines, tumbleweeds, snow gusts and lava eruptions.
