@@ -1,12 +1,12 @@
 
-https://github.com/user-attachments/assets/6fdd222a-7e22-43da-ae3b-7e76ac3fb122
 # Afterlight
 
 Afterlight is a 2D side-scrolling runner made in Unity. You play a runner carrying energy through the last city before night falls. The game has 5 biomes, 5 levels, a chasing boss at the end and a sunrise ending that finishes the story.
 
 ## Demo
 
-Watch the demo: [Uploading updated_final_game.mp4…]
+Watch the demo: [
+https://github.com/user-attachments/assets/6fdd222a-7e22-43da-ae3b-7e76ac3fb122]
 
 
 ## What's in the game
