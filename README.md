@@ -1,87 +1,98 @@
-# AFTERLIGHT — a neon survival run
 
-A 2D side-scrolling runner built in Unity, where you carry energy through the last city before night falls. **5 biomes**, **5 levels**, **chasing finale** and a **Sunrise ending**.
+https://github.com/user-attachments/assets/6fdd222a-7e22-43da-ae3b-7e76ac3fb122
+# Afterlight
 
-## Highlights
+Afterlight is a 2D side-scrolling runner made in Unity. You play a runner carrying energy through the last city before night falls. The game has 5 biomes, 5 levels, a chasing boss at the end and a sunrise ending that finishes the story.
 
-- 🏙️ **5 distinct biomes** — City, Jungle, Desert, Ice, Volcano — each with its own sky gradient, scenery, ambient particles, obstacle set and living elements (cars, swaying vines, tumbleweeds, snow gusts, lava eruptions).
-- ⚡ **Level progression** — 5 levels with unique goals (Distance / Energy / Survival), progressive difficulty and unlock chain.
-- 🧊 **Level twists** — ice is slippery, desert has sandstorms that dim the world, volcano has falling rocks with red warning marks.
-- 🎯 **Missions & outfits** — 7 rotating missions tracked in the HUD, 15 cosmetic items (outfits / hats / trails) purchasable in the shop with earned energy.
-- 👁️ **Finale** — a giant chasing enemy in Level 5 with an instant game over if caught, leading to a golden **SUNRISE** ending that completes the story.
-- 🎨 **Procedural art** — no imported sprite assets; everything (biomes, obstacles, UI, vignette, glow) is generated in code for a compact, self-contained project.
-- 🎵 **Procedural audio fallback** — `AudioSynth` generates jump / coin / hit / powerup / slide / win tones if no audio clips are imported.
+## Demo
+
+Watch the demo: [Uploading updated_final_game.mp4…]
+
+
+## What's in the game
+
+- **Five biomes.** City, Jungle, Desert, Ice and Volcano. Each has its own sky gradient, scenery, ambient particles and obstacle set, plus things that move in the background: cars, swaying vines, tumbleweeds, snow gusts and lava eruptions.
+- **Five levels.** Each level has its own goal (distance, energy or survival), gets harder as you go, and unlocks the next one.
+- **Level twists.** Ice is slippery, the desert has sandstorms that dim the screen, and the volcano drops rocks after a red warning mark.
+- **Missions and outfits.** Seven rotating missions show up in the HUD. You spend the energy you earn on 15 cosmetic items: outfits, hats and trails.
+- **A finale.** In Level 5 a giant enemy chases you, and getting caught is an instant game over. If you outrun it, a golden sunrise ends the story.
+- **Art made in code.** There are no imported sprites. Biomes, obstacles, UI, the vignette and the glow effects are all generated at runtime, which keeps the project small.
+- **Fallback audio.** If you don't import any sound files, `AudioSynth` generates the jump, coin, hit, power-up, slide and win sounds itself.
 
 ## Controls
 
 | Action | Key |
 |---|---|
-| Jump | Space / W / ↑ |
-| Slide | S / ↓ |
-| Move | A / D / ← → |
+| Jump | Space / W / Up arrow |
+| Slide | S / Down arrow |
+| Move | A / D / Left and Right arrows |
 | Pause | Esc / P |
-| Start last level | Enter |
-| Touch | Right half = Jump, Left half = Slide |
+| Start the last level | Enter |
+| Touch | Right half of the screen jumps, left half slides |
 
 ## How to run
 
-1. Install **Unity 6 (or your LTS version)** via Unity Hub
-2. Open this project folder in Unity
-3. Press **Play** in any scene — the entire world is built at runtime by `Bootstrap.cs` (no scene setup needed)
+1. Install Unity 6, or a recent LTS version, through Unity Hub.
+2. Open this project folder in Unity.
+3. Press Play in any scene.
+
+You don't need to set up a scene. `Bootstrap.cs` builds the whole world when the game starts.
 
 ## Project structure
+
+```
 Assets/
-├── Scripts/ # All gameplay & UI code
+├── Scripts/            Gameplay and UI code
 └── Resources/
-├── Biomes/ # BiomeDefinition ScriptableObjects (5)
-├── Levels/ # LevelDefinition ScriptableObjects (5)
-├── Obstacles/ # ObstacleData assets (5)
-├── PowerUps/ # PowerUpData assets (3)
-├── Sounds/ # SFX clips (jump, coin, hit, powerup, slide, win)
-└── Sounds/Music/ # Optional music loops per biome
-Packages/ # Unity package manifest
+    ├── Biomes/         BiomeDefinition ScriptableObjects (5)
+    ├── Levels/         LevelDefinition ScriptableObjects (5)
+    ├── Obstacles/      ObstacleData assets (5)
+    ├── PowerUps/       PowerUpData assets (3)
+    └── Sounds/         Sound effects (jump, coin, hit, powerup, slide, win)
+        └── Music/      Optional music loop for each biome
+Packages/               Unity package manifest
+```
 
+## How it's built
 
+Nothing is placed in the scene by hand. `Bootstrap.cs` runs through `[RuntimeInitializeOnLoadMethod]` and creates everything at startup. The code uses these patterns:
 
-## Architecture
-
-The game builds itself at startup through `Bootstrap.cs` (`[RuntimeInitializeOnLoadMethod]`) — no scene objects are placed by hand. Key patterns:
-
-- **Singleton** — `GameManager`, `ScoreManager`, `DifficultyManager`, `PowerUpController`, `SpawnFactory`, `BiomeManager`, `LevelManager`, `Missions`, `Outfits`, `AudioManager`
-- **Observer** — `GameEvents` static event bus (RunStarted, EnergyCollected, LifeLost, NearMiss, MissionCompleted, RunWon, RunEnded, …)
-- **Inheritance + polymorphism** — abstract `Obstacle` with 5 concrete subclasses (`JumpOverObstacle`, `SlideUnderObstacle`, `DodgeAroundObstacle`, `FlyingEnemyObstacle`, `FallingHazardObstacle`)
-- **Interface** — `IHittable` implemented by `PlayerHealth`
-- **Factory** — `SpawnFactory` builds obstacles, energy groups and power-ups from `ObstacleData` / `PowerUpData` assets
-- **ScriptableObject data** — `BiomeDefinition`, `LevelDefinition`, `ObstacleData`, `PowerUpData`
-- **Events + coroutines** — countdown, pace director, sunrise ending, chase logic
-- **PlayerPrefs + JSON** — saves best scores, energy bank, mission/outfit state, daily challenge, run stats
+- **Singleton:** `GameManager`, `ScoreManager`, `DifficultyManager`, `PowerUpController`, `SpawnFactory`, `BiomeManager`, `LevelManager`, `Missions`, `Outfits` and `AudioManager`.
+- **Observer:** `GameEvents` is a static event bus (RunStarted, EnergyCollected, LifeLost, NearMiss, MissionCompleted, RunWon, RunEnded and others), so systems react to each other without direct references.
+- **Inheritance and polymorphism:** an abstract `Obstacle` class with five subclasses: `JumpOverObstacle`, `SlideUnderObstacle`, `DodgeAroundObstacle`, `FlyingEnemyObstacle` and `FallingHazardObstacle`.
+- **Interface:** `PlayerHealth` implements `IHittable`.
+- **Factory:** `SpawnFactory` builds obstacles, energy groups and power-ups from `ObstacleData` and `PowerUpData` assets.
+- **ScriptableObject data:** `BiomeDefinition`, `LevelDefinition`, `ObstacleData` and `PowerUpData`.
+- **Events and coroutines:** the countdown, the pace director, the sunrise ending and the chase logic.
+- **PlayerPrefs and JSON:** best scores, the energy bank, mission and outfit state, the daily challenge and run stats are all saved.
 
 ## Save data
 
-All persistence uses `PlayerPrefs` under keys like:
-- `Afterlight.BestDistance_Easy` / `_Medium` / `_Hard` / `_Daily`
-- `Afterlight.TotalEnergy` (energy bank)
-- `Afterlight.RunStats` (JSON)
-- `Mission_*`, `Outfit_*`, `Hat_*`, `Trail_*`
-- `StoryComplete` (flag once Level 5 is beaten)
+Progress is stored in `PlayerPrefs` under keys such as:
 
-To reset progress: **Edit → Clear All PlayerPrefs** in the Unity Editor.
+- `Afterlight.BestDistance_Easy`, `_Medium`, `_Hard` and `_Daily`
+- `Afterlight.TotalEnergy` for the energy bank
+- `Afterlight.RunStats`, which holds JSON
+- `Mission_*`, `Outfit_*`, `Hat_*` and `Trail_*`
+- `StoryComplete`, set once Level 5 is beaten
 
-## Optional — audio files
+To reset your progress, use **Edit > Clear All PlayerPrefs** in the Unity Editor.
 
-Drop the following files into `Assets/Resources/Sounds/` to override the synthesized fallback tones:
+## Adding your own audio
 
-- `jump`, `slide`, `coin`, `hit`, `powerup`, `win`
-- Music per biome in `Assets/Resources/Sounds/Music/`: `city`, `jungle`, `desert`, `ice`, `volcano`
+Put these files in `Assets/Resources/Sounds/` to replace the generated tones:
 
-If you skip this, the game still plays using `AudioSynth` procedural tones (no music).
+- `jump`, `slide`, `coin`, `hit`, `powerup` and `win`
+- For music, put `city`, `jungle`, `desert`, `ice` and `volcano` in `Assets/Resources/Sounds/Music/`
+
+Without them the game still works. It uses the `AudioSynth` tones and has no music.
 
 ## License
 
-This project was created as coursework for **CSE-427 / EC-334 Game Design and Development**. You may reuse the code for personal / educational purposes.
+We made this for the CSE-427 / EC-334 Game Design and Development course. You're welcome to reuse the code for personal or educational projects.
 
 ## Credits
 
-- **Engine**: Unity 2D (URP), C#
-- **Design & code**: Arooj Abbas & Areej Fatima
-- **Course**: EC-334 / CSE-427 Game Design & Development
+- **Engine:** Unity 2D (URP) and C#
+- **Design and code:** Arooj Abbas and Areej Fatima
+- **Course:** EC-334 / CSE-427 Game Design and Development
