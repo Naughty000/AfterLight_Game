@@ -5,10 +5,7 @@ Afterlight is a 2D side-scrolling runner made in Unity. You play a runner carryi
 
 ## Demo
 
-Watch the demo: Uploading updated_final_game.mp4…
-
-
-
+https://github.com/user-attachments/assets/75efc37d-8cd5-483d-adfe-0b04a23aa99b
 
 ## What's in the game
 
