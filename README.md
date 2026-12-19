@@ -1,17 +1,20 @@
 
+https://github.com/user-attachments/assets/f09a2617-af5f-46aa-9d8c-a1c9dd6a4b6f
 # Afterlight
 
 Afterlight is a 2D side-scrolling runner made in Unity. You play a runner carrying energy through the last city before night falls. The game has 5 biomes, 5 levels, a chasing boss at the end and a sunrise ending that finishes the story.
 
 ## Demo
 
-https://github.com/user-attachments/assets/75efc37d-8cd5-483d-adfe-0b04a23aa99b
+Watch demo : Uploading updated_final_game.mp4…
+
 
 ## Play it
 
-Download the Windows build from the Releases page. Unzip it and run Afterlight.exe. You don't need Unity installed.
+Download the Windows build from the [Releases page](https://github.com/Naughty000/AfterLight_Game/releases/tag/v1.0).
+Unzip it and run `Afterlight.exe`. You don't need Unity installed.
 
-Windows may warn that the app is unrecognized. Choose More info, then Run anyway.
+Windows may warn that the app is unrecognized. Choose **More info**, then **Run anyway**.
 
 ## What's in the game
 
@@ -34,7 +37,7 @@ Windows may warn that the app is unrecognized. Choose More info, then Run anyway
 | Start the last level | Enter |
 | Touch | Right half of the screen jumps, left half slides |
 
-## How to run
+## Run it from source
 
 1. Install Unity 6, or a recent LTS version, through Unity Hub.
 2. Open this project folder in Unity.
